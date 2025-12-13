@@ -3,8 +3,6 @@ Feature: Implementacion scenarios de prueba Editar
   Background:
     * def generarData = call read('classpath:serverest/utils/generar-data-usuarios.js')
     * def nuevoNombre = generarData.obtenerNombre()
-    * def body = { nome: '#(nombre)', email: '#(email)', password: '#(contrasenia)', administrador: 'true' }
-    * print body
 
   Scenario Outline: Actualizar la información de un usuario existente.
     # Busqueda del usuario
@@ -23,4 +21,4 @@ Feature: Implementacion scenarios de prueba Editar
 
     Examples:
     | id_busqueda      |
-    | qhQvrpOS0KUuebxk |
+    | SKU97vGtPW1AStg5 |

@@ -12,7 +12,7 @@ Feature: Implementacion scenarios de prueba Buscar
 
     Examples:
       | id_busqueda      |
-      | qhQvrpOS0KUuebxk |
+      | 0uxuPY0cbmQhpEz1 |
 
   Scenario Outline: Verificar que se muestre el mensaje usuario no encontrado al buscar un ID inexistente.
     Given url baseUrl + '/usuarios/' + '<id_busqueda>'
