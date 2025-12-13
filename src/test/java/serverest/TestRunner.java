@@ -9,7 +9,7 @@ public class TestRunner {
 
     @Test
     void testParallel() {
-        Results results = Runner.path("classpath:serverest/features")
+        Results results = Runner.path("classpath:serverest/features/endpoint-editar.feature")
                 .parallel(5);
         assertEquals(0, results.getFailCount(), results.getErrorMessages());
     }

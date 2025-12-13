@@ -9,7 +9,7 @@ Feature: Implementacion scenarios de prueba Eliminar
 
     Examples:
       | id_busqueda      |
-      | 3BttQgGNjzkXduTT |
+      | nKY551mozqlo8Bls |
 
 
   Scenario Outline: Verificar que se muestre el mensaje ningun usuario excluido al buscar un ID inexistente.
