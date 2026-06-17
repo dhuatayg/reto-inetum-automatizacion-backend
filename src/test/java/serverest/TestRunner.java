@@ -10,6 +10,7 @@ public class TestRunner {
     @Test
     void testParallel() {
         Results results = Runner.path("classpath:serverest/features")
+
                 .parallel(5);
         assertEquals(0, results.getFailCount(), results.getErrorMessages());
     }

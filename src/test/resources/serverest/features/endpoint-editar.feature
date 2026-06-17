@@ -4,21 +4,24 @@ Feature: Implementacion scenarios de prueba Editar
     * def generarData = call read('classpath:serverest/utils/generar-data-usuarios.js')
     * def nuevoNombre = generarData.obtenerNombre()
 
-  Scenario Outline: Actualizar la información de un usuario existente.
-    # Busqueda del usuario
-    Given url baseUrl + '/usuarios/' + '<id_busqueda>'
-    * method GET
-    * status 200
-    * def body = { nome: '#(nuevoNombre)', email: '#(response.email)', password: '#(response.password)', administrador: '#(response.administrador)'}
-    * print body
-
-    # Actualización del usuario
+  Scenario: Actualizar la información de un usuario existente.
+    # Creacion de usuario temporal
+    * def usuario_temporal = call read('classpath:serverest/features/operations/crear-usuario.feature')
+    # Editar usuario temporal
+    Given url baseUrl + '/usuarios/' + usuario_temporal.id
+    * def body =
+      """
+      {
+        "nome": "#(nuevoNombre)",
+        "email": "#(usuario_temporal.email)",
+        "password": "#(usuario_temporal.contrasenia)",
+        "administrador": "#(usuario_temporal.administrador)"
+      }
+      """
     And request body
     When method PUT
     Then status 200
     * print response
     And match response.message == 'Registro alterado com sucesso'
-
-    Examples:
-    | id_busqueda      |
-    | SKU97vGtPW1AStg5 |
+    # Eliminar usuario temporal
+    * call read('classpath:serverest/features/operations/eliminar-usuario.feature') {id: '#(usuario_temporal.id)'}
