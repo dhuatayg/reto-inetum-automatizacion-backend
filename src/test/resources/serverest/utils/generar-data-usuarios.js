@@ -1,23 +1,25 @@
 function fn() {
 
-    var obtenerNumeroRandom = function() {
-        return Math.floor(Math.random() * 10000);
-    };
+    let uuid = java.util.UUID.randomUUID()
+        .toString()
+        .replaceAll("-", "0")
+        .substring(0, 16);
 
     return {
+        obtenerId: function() {
+            return uuid;
+        },
+
         obtenerNombre: function() {
-            var random = obtenerNumeroRandom();
-            return 'usuario ' + random;
+            return 'usuario ' + uuid;
         },
 
         obtenerEmail: function() {
-            var random = obtenerNumeroRandom();
-            return 'usuariotemporal' + random + '@inetum.com';
+            return 'usuariotemporal' + uuid + '@inetum.com';
         },
 
         obtenerContrasenia: function() {
-            var random = obtenerNumeroRandom();
-            return 'contrasenia' + random;
+            return 'contrasenia' + uuid;
         }
     };
 }
